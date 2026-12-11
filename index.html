@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252a30">
+  <title>ORIGAMI STUDIO — All models</title>
+  <link rel="preconnect" href="https://origami-database.com">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="#" data-view="all" aria-label="Origami Studio ana sayfa">
+      <span class="logo-mark">折</span><span class="logo-name">ORIGAMI<br><b>STUDIO</b></span>
+    </a>
+    <nav class="side-nav">
+      <button class="nav-link active" data-view="all"><span>▦</span> ALL MODELS</button>
+      <button class="nav-link" data-view="search"><span>⌕</span> SEARCH</button>
+      <button class="nav-link" data-view="labels"><span>◇</span> LABELS</button>
+      <button class="nav-link" data-view="creators"><span>♙</span> CREATORS</button>
+      <button class="nav-link" data-view="publications"><span>▤</span> PUBLICATIONS</button>
+      <div class="nav-divider"></div>
+      <button class="nav-link" data-view="favorites"><span>☆</span> FAVORITES</button>
+    </nav>
+    <div class="sidebar-bottom"><span>ORIGAMI STUDIO</span><span class="version">v1.0</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="mobile-header">
+      <div class="mobile-brand">折 <b>ORIGAMI STUDIO</b></div>
+      <button id="mobileMenu" class="mobile-menu" aria-label="Menüyü aç">☰</button>
+    </header>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow" id="eyebrow">THE MODEL ARCHIVE</p>
+        <h1 id="pageTitle">All origami models</h1>
+        <p class="subheading" id="pageSubtitle">Discover models from creators around the world.</p>
+      </div>
+      <div class="heading-actions">
+        <button class="outline-btn" id="refreshModels">↻ Refresh archive</button>
+      </div>
+    </section>
+
+    <section class="toolbar" id="catalogToolbar">
+      <label class="filter-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Search models..."></label>
+      <select id="difficultyFilter" aria-label="Difficulty">
+        <option value="">All difficulties</option><option>Beginner</option><option>Moderate</option><option>Intermediate</option><option>Complex</option><option>Very complex</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort">
+        <option value="newest">Recently added</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option>
+      </select>
+    </section>
+
+    <div class="archive-count" id="archiveCount">Loading models…</div>
+    <section class="model-grid" id="modelGrid" aria-live="polite"></section>
+    <div class="empty-state" id="emptyState" hidden>No models found. Try another search.</div>
+    <div class="pagination" id="pagination"></div>
+
+    <section class="research-panel" id="researchPanel" hidden>
+      <div class="research-intro">
+        <p class="eyebrow">MULTI-SOURCE DISCOVERY</p>
+        <h2>Search the origami world</h2>
+        <p>Search the web, YouTube, PDF diagrams and specialist origami archives from one place.</p>
+      </div>
+      <form id="researchForm" class="research-form">
+        <input id="researchQuery" type="search" placeholder="e.g. complex origami dragon" required>
+        <button type="submit" class="orange-btn">Search everywhere ↗</button>
+      </form>
+      <div class="source-tabs" id="sourceTabs">
+        <button class="source-tab selected" data-source="all">All sources</button>
+        <button class="source-tab" data-source="web">Web</button>
+        <button class="source-tab" data-source="youtube">YouTube</button>
+        <button class="source-tab" data-source="pdf">PDF diagrams</button>
+        <button class="source-tab" data-source="images">Images</button>
+        <button class="source-tab" data-source="database">Origami databases</button>
+      </div>
+      <div class="research-status" id="researchStatus">Enter a model name to start researching.</div>
+      <div class="research-results" id="researchResults"></div>
+    </section>
+
+    <section class="simple-panel" id="simplePanel" hidden></section>
+    <footer>ORIGAMI STUDIO <span>Independent origami discovery archive</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modelModal" hidden>
+    <article class="model-modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+  <script src="data/models.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
